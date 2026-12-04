@@ -99,10 +99,16 @@
     if (p && p.catch) p.catch(recarregar);
   });
 
-  // Só aceita códigos como m1a1a (módulo, aula, nível). Qualquer outra coisa mostra o aviso.
+  // Só aceita códigos como m1a1a (módulo, aula, nível) e x01 a x20 (fichas extras da vida real).
+  // Qualquer outra coisa mostra o aviso.
   var partes = /^m(\d{1,2})a(\d{1,2})([abc])$/.exec(codigo);
-  if (!partes) { semAudio(); return; }
-  ficha.innerHTML = "Módulo <b>" + partes[1] + "</b> · Aula <b>" + partes[2] + "</b> · Nível <b>" + partes[3].toUpperCase() + "</b>";
+  var extra = /^x(0[1-9]|1\d|20)$/.exec(codigo);
+  if (!partes && !extra) { semAudio(); return; }
+  if (extra) {
+    ficha.innerHTML = "Fichas extras · Ficha <b>" + parseInt(extra[1], 10) + "</b>";
+  } else {
+    ficha.innerHTML = "Módulo <b>" + partes[1] + "</b> · Aula <b>" + partes[2] + "</b> · Nível <b>" + partes[3].toUpperCase() + "</b>";
+  }
   voz.src = "a/" + codigo + ".m4a";
 
   function mostrar(tocando) {
