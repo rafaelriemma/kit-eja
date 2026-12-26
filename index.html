@@ -4,331 +4,359 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kit Alfabetização EJA com a Vida Real · Prof. Rafael Riemma</title>
-<meta name="description" content="Aulas prontas e caderno de treino para alfabetizar jovens e adultos com o que eles leem e escrevem no dia a dia.">
+<meta name="description" content="40 aulas prontas e 120 fichas para alfabetizar jovens e adultos. PDF para imprimir, R$ 49. A tarefa vem em desenho, em exemplo e em áudio, pelo QR Code da página.">
 <meta property="og:title" content="Kit Alfabetização EJA com a Vida Real">
-<meta property="og:description" content="40 aulas prontas e um caderno de treino com 274 páginas para alfabetizar adultos.">
-<meta property="og:image" content="img/produto.png">
+<meta property="og:description" content="40 aulas prontas em PDF para alfabetizar adultos com desenho, exemplo e áudio. R$ 49.">
+<meta property="og:image" content="https://lereescrever.riemma.com.br/img/livros/compartilhar.jpg">
+<meta property="og:url" content="https://lereescrever.riemma.com.br/">
+<meta name="theme-color" content="#08363f">
+<link rel="preload" href="fontes/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --marca: #0f5e6b; --marca-claro: #e6f2f3; --tinta: #1f2937; --suave: #5b6472; --linha: #d6dde3;
-          --verde: #15803d; --verde-claro: #e8f5ec; --fundo: #f7f9fa; --botao: #b8430a; }
+  @font-face { font-family: Figtree; font-weight: 300 900; font-display: swap; src: url(fontes/figtree.woff2) format("woff2"); }
+  :root { --petroleo: #0f5e6b; --fundo: #08363f; --agua: #e4f1f2; --papel: #fff; --tinta: #14232b; --suave: #475660; --linha: #c9d8dc; --verde: #15803d; --ambar: #f9b341; --ambar-claro: #fdebc8;
+          --g: clamp(20px, 5vw, 112px); --v: clamp(56px, 8vw, 150px); }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: "Avenir Next", "Segoe UI", Roboto, Arial, sans-serif; color: var(--tinta); background: var(--fundo); line-height: 1.5; }
-  .tela { display: none; max-width: 560px; margin: 0 auto; padding: 20px 18px 40px; min-height: 100vh; }
-  .tela.ativa { display: block; }
-  .barra { height: 6px; background: var(--linha); border-radius: 99px; overflow: hidden; margin: 4px 0 22px; }
-  .barra i { display: block; height: 100%; background: var(--marca); border-radius: 99px; transition: width .3s; }
-  .marca { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--marca); font-weight: 700; }
-  h1 { font-size: 27px; line-height: 1.2; margin: 10px 0 12px; }
-  h2 { font-size: 22px; line-height: 1.25; margin: 6px 0 16px; }
-  p { margin: 0 0 12px; }
-  .sub { color: var(--suave); font-size: 16px; }
-  .capa { width: 100%; border-radius: 14px; margin: 8px 0 16px; display: block; }
-  .opcao { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: #fff; border: 2px solid var(--linha); border-radius: 12px;
-           padding: 15px 16px; margin-bottom: 10px; font-size: 16.5px; font-family: inherit; color: var(--tinta); cursor: pointer; }
-  .opcao:hover, .opcao:focus-visible { border-color: var(--marca); outline: none; }
-  .opcao .em { font-size: 22px; width: 30px; text-align: center; flex: none; }
-  .cta { display: block; width: 100%; background: var(--botao); color: #fff; border: 0; border-radius: 12px; padding: 17px; font-size: 18px; font-weight: 700;
-         font-family: inherit; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 6px 16px rgba(184,67,10,.25); }
-  .cta.secundario { background: var(--marca); box-shadow: none; }
-  .carregando { text-align: center; padding-top: 60px; }
-  .carregando .barra { height: 10px; margin: 26px 0 12px; }
-  .carregando li { list-style: none; color: var(--suave); margin: 8px 0; opacity: .25; transition: opacity .3s; }
-  .carregando li.ok { opacity: 1; color: var(--verde); }
-  .caixa { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 16px; margin: 14px 0; }
-  .caixa h3 { margin: 0 0 8px; font-size: 17px; color: var(--marca); }
-  .caixa ul { margin: 0; padding-left: 20px; }
-  .caixa li { margin-bottom: 6px; }
-  .diagnostico { background: var(--verde-claro); border: 1px solid #bfe3cb; border-radius: 14px; padding: 16px; margin: 4px 0 16px; }
-  .diagnostico b { color: var(--verde); }
-  .galeria { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; }
-  .galeria figure { margin: 0; flex: 0 0 72%; scroll-snap-align: start; }
-  .galeria img { width: 100%; border-radius: 8px; border: 1px solid var(--linha); background: #fff; display: block; }
-  .galeria figcaption { font-size: 13px; color: var(--suave); margin-top: 6px; }
-  .preco { text-align: center; margin: 18px 0 12px; }
-  .preco .de { font-size: 15px; color: var(--suave); }
-  .preco .por { font-size: 40px; font-weight: 800; color: var(--tinta); line-height: 1.1; }
-  .preco .parc { font-size: 15px; color: var(--suave); }
-  .garantia { display: flex; gap: 12px; align-items: center; font-size: 15px; }
-  .garantia .selo { flex: none; width: 54px; height: 54px; border-radius: 50%; background: var(--marca); color: #fff; display: grid; place-items: center;
-                    font-weight: 800; font-size: 13px; text-align: center; line-height: 1.05; }
-  details { background: #fff; border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px; }
-  summary { font-weight: 700; cursor: pointer; }
-  details p { margin: 8px 0 0; color: var(--suave); }
-  .rodape { font-size: 12px; color: var(--suave); text-align: center; margin-top: 26px; }
-  .opcao[aria-pressed="true"] { border-color: var(--marca); background: var(--marca-claro); }
-  h1:focus, h2:focus { outline: none; }
-  .voltar { background: none; border: 0; color: var(--suave); font-family: inherit; font-size: 14px; cursor: pointer; padding: 0; margin-bottom: 4px; }
+  html { font-size: clamp(16px, .52vw + 10.4px, 26px); scroll-behavior: smooth; scroll-padding-top: 4.4rem; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.06rem/1.55 Figtree, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3, p, ul, ol { margin: 0; padding: 0; } ul, ol { list-style: none; }
+  h1, h2 { font-weight: 800; letter-spacing: -.032em; line-height: 1.02; text-wrap: balance; }
+  h2 { font-size: clamp(2.1rem, 4.1vw, 5rem); }
+  h3 { font-size: 1.4rem; font-weight: 700; line-height: 1.2; letter-spacing: -.012em; }
+  .lide { font-size: 1.28rem; line-height: 1.45; color: var(--suave); max-width: 34em; text-wrap: pretty; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ambar); outline-offset: 3px; border-radius: 6px; }
+  section { padding: var(--v) var(--g); }
+
+  .bt { display: inline-flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: .7rem 1.8rem; border-radius: .7rem; background: var(--ambar); color: #241703; font-size: 1.14rem; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
+  .bt:hover { background: #ffc766; }
+  .bt.linha { background: none; box-shadow: inset 0 0 0 2px currentColor; color: inherit; font-weight: 600; }
+  .bt.linha:hover { background: rgba(255, 255, 255, .14); }
+  .bt.escuro { background: var(--fundo); color: #fff; } .bt.escuro:hover { background: var(--petroleo); }
+
+  .topo { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 2.2rem; min-height: 4rem; padding: 0 var(--g); background: var(--fundo); color: #fff; }
+  .topo .marca { font-weight: 800; font-size: 1.18rem; letter-spacing: -.01em; text-decoration: none; margin-right: auto; }
+  .topo nav { display: flex; gap: 2rem; } .topo nav a { text-decoration: none; font-weight: 500; font-size: 1rem; padding: .6rem 0; } .topo nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
+  .topo .bt { min-height: 2.75rem; padding: .4rem 1.3rem; font-size: 1rem; }
+
+  /* abertura: as folhas na mesa, saindo pela borda da tela */
+  .abertura { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 0 0 0 var(--g); background: var(--petroleo); color: #fff; overflow: hidden; min-height: max(33rem, min(calc(100svh - 4rem - 6.6rem), 50vw)); }
+  .fala { align-self: center; display: grid; gap: 1.6rem; padding: 3rem 0; position: relative; z-index: 2; }
+  .fala h1 { font-size: clamp(2.2rem, 4.25vw, 6.2rem); }
+  .fala .lide { color: #dceef0; max-width: 27em; }
+  .acoes { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .fala small { font-size: 1.02rem; color: #dceef0; } .fala small b { color: #fff; font-size: 1.25rem; }
+  .mesa { position: relative; }
+  .mesa img { position: absolute; border-radius: .35rem; background: #fff; box-shadow: 0 1.2rem 3.4rem rgba(2, 24, 29, .42); }
+  .mesa .f1 { width: 56%; left: 27%; top: 6%; transform: rotate(-2.5deg); z-index: 3; }
+  .mesa .f2 { width: 48%; left: 74%; top: -7%; transform: rotate(7deg); z-index: 2; }
+  .mesa .f3 { width: 40%; left: 11%; top: 42%; transform: rotate(-8deg); z-index: 1; }
+  .ouvir { position: absolute; z-index: 4; left: 34%; bottom: 2rem; display: flex; align-items: center; gap: 1rem; padding: .7rem 1.8rem .7rem .7rem; border: 0; border-radius: 99px; background: var(--fundo); color: #fff; font: inherit; text-align: left; cursor: pointer; overflow: hidden; box-shadow: 0 .8rem 2.4rem rgba(2, 24, 29, .5); }
+  .ouvir:hover { background: #0b4551; }
+  .ouvir svg { width: 3.6rem; height: 3.6rem; flex: none; }
+  .ouvir b { display: block; font-size: 1.2rem; line-height: 1.2; } .ouvir small { color: #cfe5e8; font-size: .95rem; }
+  .ouvir i { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--ambar); }
+  .ouvir .pausa, .tocando .toca { display: none; } .tocando .pausa { display: block; }
+  .fatos { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 var(--g); background: var(--fundo); color: #fff; }
+  .fatos li { display: flex; align-items: center; gap: .8rem; min-height: 6.6rem; padding-right: 1rem; font-size: 1.02rem; line-height: 1.25; color: #cfe5e8; }
+  .fatos b { font-size: clamp(1.9rem, 3vw, 3.6rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: #fff; }
+
+  /* três ajudas, de borda a borda */
+  .ajudas { padding: var(--v) 0 0; }
+  .ajudas > h2 { padding: 0 var(--g); max-width: 17em; margin-bottom: clamp(2rem, 4vw, 4.5rem); }
+  .ajudas ol { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .ajudas li { display: grid; grid-template-rows: clamp(11rem, 17vw, 24rem) auto; gap: 2rem; padding: 0 clamp(24px, 3vw, 64px) clamp(2.4rem, 4vw, 5rem); background: var(--agua); }
+  .ajudas li:first-child { padding-left: var(--g); } .ajudas li:last-child { padding-right: var(--g); background: var(--ambar-claro); }
+  .ajudas li:nth-child(2) { background: #d0e6e9; }
+  .ajudas .perto { align-self: end; justify-self: start; background: #fff; border-radius: .6rem; padding: clamp(.8rem, 1.5vw, 2rem); width: 100%; }
+  .ajudas li:last-child .perto { width: auto; padding: .5rem; } .ajudas li:last-child img { height: clamp(9rem, 14vw, 20rem); width: auto; }
+  .ajudas h3 { font-size: clamp(1.4rem, 1.9vw, 2.3rem); margin-bottom: .6rem; }
+  .ajudas p { font-size: 1.12rem; color: #33444d; max-width: 27em; }
+
+  .folha { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: zoom-in; }
+  .folha img { width: 100%; border-radius: .35rem; background: #fff; box-shadow: 0 0 0 1px var(--linha); transition: box-shadow .15s; }
+  .folha:hover img { box-shadow: 0 0 0 3px var(--ambar); }
+  .folha span { display: block; margin-top: 1rem; font-size: 1.08rem; line-height: 1.4; } .folha span b { display: block; font-size: 1.35rem; }
+
+  /* livro 1: metade texto, metade a página do plano */
+  .meio { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
+  .meio > div { padding: var(--v) clamp(32px, 6vw, 130px) var(--v) var(--g); display: grid; gap: 1.8rem; align-content: center; }
+  .meio .palco { position: relative; padding: 0; background: var(--petroleo); overflow: hidden; min-height: 54vw; }
+  .meio .palco .folha { position: absolute; top: clamp(2.4rem, 6vw, 7rem); left: 12%; width: 76%; }
+  .meio .palco .folha img { box-shadow: 0 1.4rem 4rem rgba(2, 24, 29, .45); }
+  .itens { display: grid; gap: 1.1rem; font-size: 1.14rem; line-height: 1.45; }
+  .itens li { padding-left: 2.3rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Ccircle cx='11' cy='11' r='11' fill='%2315803d'/%3E%3Cpath d='M6.3 11.4l3.1 3.1 6.2-6.6' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 0 .1em / 1.45rem no-repeat; }
+
+  .cabeca { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.4rem clamp(32px, 6vw, 130px); align-items: end; margin-bottom: clamp(2.2rem, 4.2vw, 5rem); }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 64px); align-items: start; }
+  .cinco { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(16px, 1.8vw, 40px); align-items: start; }
+  .agua { background: var(--agua); }
+
+  /* oito módulos */
+  .noite { background: var(--fundo); color: #fff; } .noite .lide, .noite li p { color: #cfe5e8; }
+  .modulos { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(2.4rem, 3.6vw, 4.6rem) clamp(18px, 2.2vw, 48px); }
+  .janela { aspect-ratio: 1 / .86; overflow: hidden; border-radius: .6rem; background: #fff; }
+  .janela img { margin-top: -5%; box-shadow: none; } .janela:hover { outline: 3px solid var(--ambar); } .janela:hover img { box-shadow: none; }
+  .modulos h3 { display: flex; gap: .7rem; margin: 1.2rem 0 .4rem; } .modulos h3 b { color: var(--ambar); font-weight: 800; }
+
+  .publico li { border-top: 3px solid var(--petroleo); padding-top: 1.4rem; } .publico h3 { font-size: clamp(1.4rem, 1.9vw, 2.3rem); margin-bottom: .6rem; } .publico p { font-size: 1.12rem; color: var(--suave); }
+  .autor { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.4rem clamp(32px, 6vw, 130px); margin-top: clamp(3rem, 5vw, 6rem); font-size: 1.12rem; color: var(--suave); } .autor b, .autor h3 { color: var(--tinta); }
+
+  /* oferta */
+  .oferta { display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(32px, 6vw, 130px); align-items: center; background: var(--ambar); color: #241703; overflow: hidden; }
+  .capas { display: flex; perspective: 1800px; padding: 1rem 0; }
+  .capas img { width: 56%; border-radius: .2rem .6rem .6rem .2rem; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2), -.5rem .4rem 0 -.1rem #fff, 0 1.8rem 3.4rem rgba(80, 45, 0, .45); }
+  .capas img:first-child { transform: rotateY(16deg) rotate(-2deg); z-index: 1; } .capas img:last-child { transform: rotateY(16deg) rotate(3deg) translateY(5%); margin-left: -13%; }
+  .compra { display: grid; gap: 1.5rem; justify-items: start; }
+  .preco { font-size: clamp(5rem, 10.5vw, 14rem); font-weight: 900; line-height: .86; letter-spacing: -.055em; white-space: nowrap; }
+  .compra .bt { min-height: 4rem; padding-inline: 2.6rem; font-size: 1.28rem; }
+  .compra p { max-width: 36em; }
+
+  .extras { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 2.6vw, 56px); }
+  .extras li { display: grid; grid-template-rows: auto 1fr; gap: 1.3rem; } .extras img { width: 100%; border-radius: .35rem; box-shadow: 0 0 0 1px var(--linha); }
+  .extras li > div { display: flex; flex-direction: column; gap: .5rem; } .extras p { color: var(--suave); } .extras b { margin-top: auto; font-size: 1.5rem; font-weight: 800; color: var(--petroleo); }
+  .aviso { position: fixed; inset: auto 1rem 6rem; z-index: 9; max-width: 34rem; margin: auto; padding: 1rem 1.2rem; border-radius: .7rem; background: var(--tinta); color: #fff; } .aviso[hidden] { display: none; }
+
+  .duvidas { display: grid; grid-template-columns: 1fr 1.6fr; gap: 2rem clamp(32px, 6vw, 130px); align-items: start; }
+  .duvidas > div:first-child { display: grid; gap: 1.4rem; justify-items: start; color: var(--petroleo); } .duvidas h2 { color: var(--tinta); }
+  .duvidas .bt.linha:hover { background: var(--agua); }
+  details { border-top: 1px solid var(--linha); } details:last-child { border-bottom: 1px solid var(--linha); }
+  summary { position: relative; padding: 1.35rem 3rem 1.35rem 0; font-size: 1.3rem; font-weight: 700; line-height: 1.3; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: .4rem; top: .95rem; font-size: 1.8rem; font-weight: 500; color: var(--petroleo); } details[open] summary::after { content: "−"; }
+  details p { padding: 0 3rem 1.5rem 0; font-size: 1.12rem; color: var(--suave); max-width: 44em; }
+
+  .fecho { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2rem; background: var(--petroleo); color: #fff; } .fecho h2 { max-width: 13em; }
+  .rodape { padding: 2.4rem var(--g); background: var(--fundo); color: #cfe5e8; font-size: .95rem; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 1.2rem clamp(32px, 5vw, 100px); } .rodape b { color: #fff; }
+  .fixa { display: none; }
+
+  dialog { width: min(94vw, 60rem); max-height: 94vh; padding: 0; border: 0; border-radius: .6rem; overflow: auto; } dialog::backdrop { background: rgba(4, 27, 32, .86); }
+  dialog form { position: sticky; top: 0; display: flex; justify-content: flex-end; height: 0; } dialog button { margin: 10px; width: 48px; height: 48px; flex: none; border: 0; border-radius: 50%; background: var(--fundo); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; } dialog img { width: 100%; }
+
+  @media (max-width: 1300px) { .abertura .bt { padding-inline: 1.15rem; font-size: 1.06rem; } .fatos li { gap: .6rem; font-size: .96rem; } }
+  @media (max-width: 1000px) {
+    .topo nav { display: none; }
+    .fala h1 { font-size: clamp(2.2rem, 5.2vw, 3.2rem); }
+    .mesa .f1 { width: 88%; left: 10%; top: 9%; } .mesa .f2 { left: 82%; } .mesa .f3 { display: none; }
+    .ouvir { left: 16%; }
+    .fatos li { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: .2rem; padding-top: 1.2rem; } .cabeca { align-items: start; }
+    .modulos, .extras { grid-template-columns: repeat(2, 1fr); }
+    .cinco { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--g)); padding: 4px var(--g) 1rem; scroll-padding-left: var(--g); } .cinco .folha { flex: 0 0 40%; scroll-snap-align: start; }
+    .ajudas ol { grid-template-columns: 1fr; } .ajudas li, .ajudas li:first-child, .ajudas li:last-child { grid-template-columns: 1fr 1fr; grid-template-rows: auto; align-items: center; padding: 2.4rem var(--g); } .ajudas .perto { align-self: center; }
+    .rodape { grid-template-columns: 1fr; } .fecho .acoes { display: grid; }
+  }
+  @media (max-width: 700px) {
+    body { padding-bottom: 78px; }
+    .topo { min-height: 3.2rem; } .topo .bt { display: none; }
+    h2 { font-size: 2.15rem; line-height: 1.06; } .lide { font-size: 1.14rem; }
+    .abertura { grid-template-columns: 1fr; padding: 0; min-height: 0; }
+    .fala { gap: 1.05rem; padding: 1.7rem var(--g) 1.4rem; } .fala h1 { font-size: clamp(2rem, 9.4vw, 3rem); } .acoes { display: grid; }
+    .mesa { height: 104vw; } .mesa .f1 { width: 74%; left: 11%; top: 17%; } .mesa .f2 { width: 60%; left: 62%; top: 12%; } .mesa .f3 { display: block; width: 58%; left: -26%; top: 30%; }
+    .ouvir { left: var(--g); right: var(--g); top: 0; bottom: auto; padding: .5rem 1rem .5rem .5rem; } .ouvir svg { width: 3rem; height: 3rem; }
+    .fatos { grid-template-columns: 1fr 1fr; padding-block: .8rem; } .fatos li { min-height: 5.4rem; }
+    .ajudas li, .ajudas li:first-child, .ajudas li:last-child { grid-template-columns: 1fr; gap: 1.2rem; } .ajudas li:last-child img { height: 11rem; }
+    .meio, .cabeca, .autor, .oferta, .duvidas, .fecho { grid-template-columns: 1fr; } .meio > div { padding: var(--v) var(--g); } .meio .palco { min-height: 112vw; } .meio .palco .folha { left: var(--g); width: calc(100% - 2 * var(--g)); }
+    .tres.rola, .modulos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-inline: calc(-1 * var(--g)); padding: 4px var(--g) 1rem; scroll-padding-left: var(--g); }
+    .tres.rola > *, .modulos > *, .cinco .folha { flex: 0 0 76%; scroll-snap-align: start; }
+    .publico { grid-template-columns: 1fr; gap: 1.8rem; }
+    .extras { grid-template-columns: 1fr; gap: 1.8rem; } .extras li { grid-template-columns: 6.4rem 1fr; grid-template-rows: auto; align-items: start; gap: 1.1rem; } .extras h3 { font-size: 1.2rem; }
+    .compra .bt, .fecho .bt, .duvidas .bt { width: 100%; } .fecho .acoes { width: 100%; }
+    .preco { font-size: 7.4rem; }
+    details p { padding-right: 0; }
+    .fixa { position: fixed; inset: auto 0 0; z-index: 6; display: flex; align-items: center; gap: 1rem; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; box-shadow: 0 -1px 0 var(--linha); } .fixa strong { font-size: 1.5rem; font-weight: 800; line-height: 1.05; white-space: nowrap; } .fixa small { display: block; font-size: .8rem; font-weight: 400; line-height: 1.3; } .fixa .bt { flex: 1; min-height: 52px; padding: .5rem; }
+    dialog img { width: 175%; max-width: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
-<!-- Pixel da Meta (conjunto "Kit EJA - Ler e Escrever"): mede visitas, oferta vista e clique em comprar -->
+<!-- Pixel da Meta (conjunto "Kit EJA - Ler e Escrever"): visita, oferta vista e clique em comprar.
+     O script só é baixado no site de verdade; em cópia de teste os eventos ficam na fila e não chegam à Meta. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];if(f.location.hostname!=='lereescrever.riemma.com.br')return;
+t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '2984539178581983');
 fbq('track', 'PageView');
 </script>
 </head>
 <body>
+<header class="topo">
+  <a class="marca" href="#inicio">Kit Alfabetização EJA</a>
+  <nav aria-label="Seções"><a href="#como">Como funciona</a><a href="#livro-1">O que vem</a><a href="#modulos">As aulas</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="bt" data-comprar data-testid="comprar-topo" href="https://pay.cakto.com.br/e2nbv5f_1549862">Quero o kit</a>
+</header>
+<main>
+<section class="abertura" id="inicio">
+  <div class="fala">
+    <h1>Fichas feitas para o adulto que ainda não lê entender a tarefa.</h1>
+    <p class="lide">São 40 aulas prontas para imprimir. A tarefa vem em desenho, em exemplo e em áudio, com você ao lado.</p>
+    <div class="acoes"><a class="bt" data-comprar data-testid="comprar" href="https://pay.cakto.com.br/e2nbv5f_1549862">Quero o kit por R$ 49</a><a class="bt linha" data-testid="amostra" href="https://rafaelriemma.github.io/amostra-gratis-alfabetizacao-eja.pdf" target="_blank" rel="noopener">Baixar a amostra grátis</a></div>
+    <small><b>R$ 49</b> + R$ 0,99 de taxa do pagamento. Garantia de 7 dias.</small>
+  </div>
+  <div class="mesa">
+    <img src="img/livros/l1-conta-luz.webp" srcset="img/livros/l1-conta-luz-p.webp 560w, img/livros/l1-conta-luz.webp 1100w" sizes="(max-width: 700px) 58vw, 25vw" width="1100" height="1556" class="f3" alt="">
+    <img src="img/livros/l1-onibus.webp" srcset="img/livros/l1-onibus-p.webp 560w, img/livros/l1-onibus.webp 1100w" sizes="(max-width: 700px) 60vw, 27vw" width="1100" height="1556" class="f2" alt="">
+    <img src="img/livros/l1-meu-nome.webp" srcset="img/livros/l1-meu-nome-p.webp 560w, img/livros/l1-meu-nome.webp 1100w" sizes="(max-width: 700px) 74vw, 31vw" width="1100" height="1556" class="f1" fetchpriority="high" alt="Ficha Meu nome: desenhos mostram a tarefa, o exemplo vem feito em verde e o QR Code fica no canto">
+    <button class="ouvir" id="ouvir" type="button" data-testid="ouvir">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#f9b341"/><path class="toca" d="M22 17.5v21l17-10.5z" fill="#241703"/><path class="pausa" d="M20 18h6v20h-6zM30 18h6v20h-6z" fill="#241703"/></svg>
+      <span><b id="ouvir-texto">Ouça esta ficha</b><small>O áudio do QR Code</small></span><i id="ouvir-barra"></i>
+    </button>
+    <audio id="som" src="o/a/m1a1a.m4a" preload="none"></audio>
+  </div>
+</section>
+<ul class="fatos" data-testid="fatos">
+  <li><b>206</b>páginas em PDF</li><li><b>40</b>aulas com plano pronto</li><li><b>120</b>fichas em 3 níveis</li><li><b>205</b>páginas com áudio no QR Code</li>
+</ul>
 
-<!-- 0 · Gancho -->
-<section class="tela ativa" id="t-inicio" data-testid="tela-inicio">
-  <div class="marca">Prof. Rafael Riemma · Alfabetização EJA</div>
-  <h1 tabindex="-1">Você está alfabetizando um adulto?</h1>
-  <p class="sub">Responda 4 perguntas rápidas e veja como ensinar com aulas prontas e um caderno de treino que o aluno consegue seguir mesmo sem saber ler.</p>
-  <img class="capa" src="img/produto.png" alt="Os dois livros do Kit Alfabetização EJA">
-  <button class="cta" data-testid="comecar" onclick="ir(1)">Começar (leva 1 minuto)</button>
-  <a class="cta" data-testid="amostra" href="https://rafaelriemma.github.io/amostra-gratis-alfabetizacao-eja.pdf" target="_blank" rel="noopener" style="margin-top:12px;background:#fff;color:var(--botao);border:2px solid var(--botao);text-align:center;text-decoration:none">Baixar a amostra grátis (8 páginas, PDF)</a>
+<section class="ajudas" id="como" data-testid="qr-audio">
+  <h2>Três ajudas para quem ainda não lê a tarefa</h2>
+  <ol>
+    <li><div class="perto"><img src="img/livros/perto-desenho.webp" width="761" height="116" loading="lazy" alt="Símbolo de circular, ao lado da palavra Circule"></div><div><h3>O desenho mostra a ação</h3><p>Olhar, cobrir, escrever, circular. Cada ação tem sempre o mesmo símbolo.</p></div></li>
+    <li><div class="perto"><img src="img/livros/perto-exemplo.webp" width="761" height="106" loading="lazy" alt="A palavra NOME já coberta em verde, seguida de duas pontilhadas"></div><div><h3>O primeiro item já vem feito</h3><p>O aluno olha o exemplo em verde e continua a partir dele.</p></div></li>
+    <li><div class="perto"><img src="img/livros/perto-qr.webp" width="385" height="435" loading="lazy" alt="Selo Ouça, com o QR Code da ficha"></div><div><h3>O áudio explica a tarefa</h3><p>É só apontar a câmera do celular para o QR Code. Não precisa instalar nada, só ter internet.</p></div></li>
+  </ol>
 </section>
 
-<!-- 1 -->
-<section class="tela" id="t-1" data-testid="pergunta-1">
-  <button class="voltar" onclick="history.back()">‹ voltar</button>
-  <div class="barra"><i style="width:25%"></i></div>
-  <h2 tabindex="-1">Quem você vai alfabetizar?</h2>
-  <button class="opcao" data-p="quem" data-v="turma"><span class="em">🏫</span>Minha turma de EJA</button>
-  <button class="opcao" data-p="quem" data-v="casa"><span class="em">🏠</span>Um adulto em casa (um familiar, um funcionário, um vizinho)</button>
-  <button class="opcao" data-p="quem" data-v="projeto"><span class="em">🤝</span>Uma turma de projeto social ou de igreja</button>
+<section class="meio" id="livro-1">
+  <div>
+    <h2>A aula pronta para dar</h2>
+    <p class="lide">É o Kit do Professor, com 206 páginas. Cada plano mostra o que separar e o que fazer na aula.</p>
+    <ul class="itens">
+      <li><b>40 aulas</b>, cada uma com plano de 1 página, roteiro de 50 minutos e respostas.</li>
+      <li><b>120 fichas</b> com temas de adulto: documentos, trabalho, ônibus, mercado, contas e dinheiro.</li>
+      <li><b>Sondagem</b> para descobrir em que fase da escrita cada aluno está.</li>
+      <li><b>8 avaliações</b> e um certificado de avanço.</li>
+    </ul>
+  </div>
+  <div class="palco"><button class="folha" type="button"><img src="img/livros/l1-plano.webp" srcset="img/livros/l1-plano-p.webp 560w, img/livros/l1-plano.webp 1100w" sizes="(max-width: 700px) 90vw, 40vw" width="1100" height="1556" loading="lazy" alt="Plano da Aula 1, Meu nome, com objetivo, material, roteiro e respostas"></button></div>
 </section>
 
-<!-- 2 -->
-<section class="tela" id="t-2" data-testid="pergunta-2">
-  <button class="voltar" onclick="history.back()">‹ voltar</button>
-  <div class="barra"><i style="width:50%"></i></div>
-  <h2 tabindex="-1">Como está a escrita hoje?</h2>
-  <button class="opcao" data-p="fase" data-v="nome"><span class="em">✏️</span>Ainda não escreve o próprio nome</button>
-  <button class="opcao" data-p="fase" data-v="letras"><span class="em">🔤</span>Escreve o nome, mas não lê palavras</button>
-  <button class="opcao" data-p="fase" data-v="palavras"><span class="em">📖</span>Lê palavras simples, mas não escreve frases</button>
-  <button class="opcao" data-p="fase" data-v="mista"><span class="em">🔀</span>Cada aluno está numa fase diferente</button>
+<section>
+  <div class="cabeca"><h2>A mesma aula em 3 níveis</h2><p class="lide">A turma estuda o mesmo tema, e cada aluno recebe a ficha do ponto em que está. Toque numa página para ver de perto.</p></div>
+  <div class="tres rola" data-testid="niveis"><button class="folha" type="button"><img src="img/livros/l1-meu-nome.webp" srcset="img/livros/l1-meu-nome-p.webp 560w, img/livros/l1-meu-nome.webp 1100w" sizes="(max-width: 700px) 74vw, 30vw" width="1100" height="1556" loading="lazy" alt="Ficha Meu nome, nível A"><span><b>Nível A</b>Cobre a palavra e acha a letra.</span></button><button class="folha" type="button"><img src="img/livros/l1-meu-nome-b.webp" srcset="img/livros/l1-meu-nome-b-p.webp 560w, img/livros/l1-meu-nome-b.webp 1100w" sizes="(max-width: 700px) 74vw, 30vw" width="1100" height="1556" loading="lazy" alt="Ficha Meu nome, nível B"><span><b>Nível B</b>Completa os nomes.</span></button><button class="folha" type="button"><img src="img/livros/l1-meu-nome-c.webp" srcset="img/livros/l1-meu-nome-c-p.webp 560w, img/livros/l1-meu-nome-c.webp 1100w" sizes="(max-width: 700px) 74vw, 30vw" width="1100" height="1556" loading="lazy" alt="Ficha Meu nome, nível C"><span><b>Nível C</b>Escreve com menos apoio.</span></button></div>
 </section>
 
-<!-- 3 -->
-<section class="tela" id="t-3" data-testid="pergunta-3">
-  <button class="voltar" onclick="history.back()">‹ voltar</button>
-  <div class="barra"><i style="width:75%"></i></div>
-  <h2 tabindex="-1">O que mais atrapalha hoje?</h2>
-  <button class="opcao" data-p="dor" data-v="infantil"><span class="em">🧸</span>O material que encontro é feito para criança</button>
-  <button class="opcao" data-p="dor" data-v="sozinho"><span class="em">🙋</span>O aluno não consegue fazer a atividade sem alguém do lado</button>
-  <button class="opcao" data-p="dor" data-v="tempo"><span class="em">⏰</span>Falta tempo para planejar as aulas</button>
-  <button class="opcao" data-p="dor" data-v="mao"><span class="em">✍️</span>A mão ainda não tem firmeza para escrever</button>
+<section class="noite" id="modulos">
+  <div class="cabeca"><h2>Do próprio nome ao primeiro currículo</h2><p class="lide">São 8 módulos, com 5 aulas cada um. Esta é uma ficha de cada módulo.</p></div>
+  <ol class="modulos" data-testid="modulos"><li><button class="folha janela" type="button"><img src="img/livros/m1.webp" srcset="img/livros/m1-p.webp 560w, img/livros/m1.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 45vw, 22vw" width="1100" height="1556" loading="lazy" alt="Ficha do módulo Meu nome e meus documentos"></button><h3><b>1</b>Meu nome e meus documentos</h3><p>O nome, as letras, a assinatura, os dados e a ficha de cadastro.</p></li><li><button class="folha janela" type="button"><img src="img/livros/m2.webp" srcset="img/livros/m2-p.webp 560w, img/livros/m2.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 45vw, 22vw" width="1100" height="1556" loading="lazy" alt="Ficha do módulo Vogais"></button><h3><b>2</b>Vogais</h3><p>No começo, no meio e juntas.</p></li><li><button class="folha janela" type="button"><img src="img/livros/m3.webp" srcset="img/livros/m3-p.webp 560w, img/livros/m3.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 45vw, 22vw" width="1100" height="1556" loading="lazy" alt="Ficha do módulo Alfabeto"></button><h3><b>3</b>Alfabeto</h3><p>As letras de B a Z e a agenda do celular.</p></li><li><button class="folha janela" type="button"><img src="img/livros/m4.webp" srcset="img/livros/m4-p.webp 560w, img/livros/m4.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 45vw, 22vw" width="1100" height="1556" loading="lazy" alt="Ficha do módulo Sílabas"></button><h3><b>4</b>Sílabas</h3><p>As famílias de sílabas e as primeiras palavras.</p></li><li><button class="folha janela" type="button"><img src="img/livros/m5.webp" srcset="img/livros/m5-p.webp 560w, img/livros/m5.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 45vw, 22vw" width="1100" height="1556" loading="lazy" alt="Ficha do módulo Leitura do mundo"></button><h3><b>5</b>Leitura do mundo</h3><p>Placas, ônibus, mercado, contas, remédio e mensagens.</p></li><li><button class="folha janela" type="button"><img src="img/livros/m6.webp" srcset="img/livros/m6-p.webp 560w, img/livros/m6.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 45vw, 22vw" width="1100" height="1556" loading="lazy" alt="Ficha do módulo Frases e textos curtos"></button><h3><b>6</b>Frases e textos curtos</h3><p>Frases, lista de compras, bilhete e recado.</p></li><li><button class="folha janela" type="button"><img src="img/livros/m7.webp" srcset="img/livros/m7-p.webp 560w, img/livros/m7.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 45vw, 22vw" width="1100" height="1556" loading="lazy" alt="Ficha do módulo Matemática da vida"></button><h3><b>7</b>Matemática da vida</h3><p>Dinheiro, troco, horas, calendário e medidas.</p></li><li><button class="folha janela" type="button"><img src="img/livros/m8.webp" srcset="img/livros/m8-p.webp 560w, img/livros/m8.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 45vw, 22vw" width="1100" height="1556" loading="lazy" alt="Ficha do módulo Minha história"></button><h3><b>8</b>Minha história</h3><p>A família, o trabalho e o primeiro currículo.</p></li></ol>
 </section>
 
-<!-- 4 -->
-<section class="tela" id="t-4" data-testid="pergunta-4">
-  <button class="voltar" onclick="history.back()">‹ voltar</button>
-  <div class="barra"><i style="width:100%"></i></div>
-  <h2 tabindex="-1">Com que frequência vocês estudam?</h2>
-  <button class="opcao" data-p="ritmo" data-v="diario"><span class="em">📅</span>Todo dia ou quase todo dia</button>
-  <button class="opcao" data-p="ritmo" data-v="semanal"><span class="em">🗓️</span>2 ou 3 vezes por semana</button>
-  <button class="opcao" data-p="ritmo" data-v="livre"><span class="em">🕊️</span>Quando dá, sem horário certo</button>
+<section class="agua" id="livro-2">
+  <div class="cabeca"><h2>O Kit ensina. O Livro 2 é o treino que continua a aula</h2><p class="lide">No Kit, cada aula traz poucos exercícios: uma ficha por nível. Para ganhar firmeza na escrita, o aluno precisa repetir mais. O Caderno de Atividades Práticas continua cada módulo com mais treino: são 274 páginas, do traço à letra cursiva. <b>+ R$ 39</b> na tela de pagamento.</p></div>
+  <div class="cinco" data-testid="galeria-2"><button class="folha" type="button"><img src="img/livros/l2-tracos.webp" srcset="img/livros/l2-tracos-p.webp 560w, img/livros/l2-tracos.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 40vw, 18vw" width="1100" height="1556" loading="lazy" alt="Página Traços retos"><span>Traços para soltar a mão</span></button><button class="folha" type="button"><img src="img/livros/l2-treino-nome.webp" srcset="img/livros/l2-treino-nome-p.webp 560w, img/livros/l2-treino-nome.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 40vw, 18vw" width="1100" height="1556" loading="lazy" alt="Página Treino do meu nome"><span>O próprio nome</span></button><button class="folha" type="button"><img src="img/livros/l2-letra-a.webp" srcset="img/livros/l2-letra-a-p.webp 560w, img/livros/l2-letra-a.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 40vw, 18vw" width="1100" height="1556" loading="lazy" alt="Página Letra de mão A"><span>A letra cursiva</span></button><button class="folha" type="button"><img src="img/livros/l2-remedio.webp" srcset="img/livros/l2-remedio-p.webp 560w, img/livros/l2-remedio.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 40vw, 18vw" width="1100" height="1556" loading="lazy" alt="Página A hora do remédio"><span>O horário do remédio</span></button><button class="folha" type="button"><img src="img/livros/l2-troco.webp" srcset="img/livros/l2-troco-p.webp 560w, img/livros/l2-troco.webp 1100w" sizes="(max-width: 700px) 74vw, (max-width: 1000px) 40vw, 18vw" width="1100" height="1556" loading="lazy" alt="Página Pagar sem precisar de troco"><span>O dinheiro certo</span></button></div>
 </section>
 
-<!-- Carregando -->
-<section class="tela carregando" id="t-carregando" data-testid="carregando" aria-live="polite">
-  <h2 tabindex="-1">Montando o caminho para o seu aluno…</h2>
-  <div class="barra"><i id="progresso" style="width:0%"></i></div>
-  <ul style="padding:0">
-    <li id="c1">✔ Ponto de partida pela fase da escrita</li>
-    <li id="c2">✔ Atividades com temas da vida adulta</li>
-    <li id="c3">✔ Treino de mão, da letra até a frase</li>
+<section data-testid="para-quem">
+  <div class="cabeca"><h2>Para quem ensina um adulto a ler</h2><p class="lide">Não serve para alfabetizar crianças pequenas nem para quem procura um livro de teoria.</p></div>
+  <ul class="tres publico">
+    <li><h3>Professor de EJA</h3><p>As aulas chegam planejadas, e a turma com níveis diferentes trabalha junta.</p></li>
+    <li><h3>Quem ensina em casa</h3><p>Um familiar, um vizinho, um funcionário. Cada aula tem um roteiro simples para seguir.</p></li>
+    <li><h3>Projeto social ou de igreja</h3><p>A sequência continua a mesma quando muda o voluntário.</p></li>
+  </ul>
+  <div class="autor"><h3>Feito pelo Prof. Rafael Riemma</h3><p>Professor de português e redação há mais de 20 anos e criador da Plataforma Verbo. No Instagram: <b>@rriemma</b>.</p></div>
+</section>
+
+<section class="oferta" id="oferta" data-testid="oferta">
+  <div class="capas"><img src="img/livros/l1-capa.webp" srcset="img/livros/l1-capa-p.webp 560w, img/livros/l1-capa.webp 1100w" sizes="(max-width: 700px) 50vw, 26vw" width="1100" height="1556" loading="lazy" alt="Capa do Kit do Professor"><img src="img/livros/l1-plano.webp" srcset="img/livros/l1-plano-p.webp 560w, img/livros/l1-plano.webp 1100w" sizes="(max-width: 700px) 50vw, 26vw" width="1100" height="1556" loading="lazy" alt="Página do plano de aula, dentro do kit"></div>
+  <div class="compra">
+    <h2>Kit do Professor</h2>
+    <div class="preco" data-testid="preco">R$ 49</div>
+    <ul class="itens">
+      <li>40 aulas, 120 fichas e 8 avaliações, em 206 páginas de PDF</li>
+      <li>Versão colorida e versão em preto e branco, que gasta menos tinta</li>
+      <li>O áudio das páginas, pelo QR Code</li>
+      <li>Acesso por e-mail logo após o pagamento, para imprimir quantas vezes precisar</li>
+    </ul>
+    <a class="bt escuro" data-comprar data-testid="comprar-2" href="https://pay.cakto.com.br/e2nbv5f_1549862">Quero o kit por R$ 49</a>
+    <p data-testid="lembrete-livro-2"><b>Quer mais exercícios para o aluno treinar?</b> Marque também o Livro 2 na tela de pagamento, por mais R$ 39.</p>
+    <p>À vista no Pix, PicPay ou Google Pay, ou em até 12x no cartão, com juros. A Cakto soma R$ 0,99 de taxa: à vista, o total é R$ 49,99.</p>
+    <p><b>Garantia de 7 dias.</b> É o seu direito de arrependimento (art. 49 do Código de Defesa do Consumidor). Peça o reembolso pela Cakto, no link do e-mail da compra, sem precisar explicar.</p>
+  </div>
+</section>
+
+<section data-testid="extras" id="extras">
+  <div class="cabeca"><h2>Quer completar o kit?</h2><p class="lide">São opcionais. Você marca na tela de pagamento só o que quiser.</p></div>
+  <ul class="extras">
+    <li><img src="img/livros/l2-capa.webp" width="1100" height="1556" loading="lazy" alt="Capa do Livro 2"><div><h3>Livro 2: Caderno de Atividades</h3><p>A continuação prática do Kit: 274 páginas para o aluno treinar mais o que viu na aula, em sala ou em casa. Também com áudio.</p><b>+ R$ 39</b></div></li>
+    <li><img src="img/livros/fx-capa.jpg" width="700" height="990" loading="lazy" alt="Capa das fichas extras"><div><h3>20 fichas extras da vida real</h3><p>Boleto, Pix, holerite, bula, cupom do mercado e outros papéis do dia a dia.</p><b>+ R$ 19,90</b></div></li>
+    <li><img src="img/livros/jogos-capa.jpg" width="703" height="994" loading="lazy" alt="Capa dos jogos"><div><h3>Jogos de alfabetização para adultos</h3><p>6 jogos para imprimir e recortar: 2 bingos com 32 cartelas cada, 2 dominós, memória e quebra-cabeça de sílabas.</p><b>+ R$ 9,90</b></div></li>
+    <li><img src="img/livros/plan-capa.jpg" width="703" height="994" loading="lazy" alt="Capa do planejamento 2027"><div><h3>Planejamento e registro da EJA 2027</h3><p>Calendário, plano da semana, frequência mês a mês e relatório do aluno, com 36 frases prontas.</p><b>+ R$ 9,90</b></div></li>
   </ul>
 </section>
 
-<!-- Oferta -->
-<section class="tela" id="t-oferta" data-testid="oferta">
-  <div class="marca">O seu caminho está pronto</div>
-  <h1 tabindex="-1">Alfabetizar um adulto é diferente. Este kit foi feito para isso.</h1>
-  <div class="diagnostico" data-testid="diagnostico"><p id="diag-1"></p><p id="diag-2"></p><p id="diag-3" style="margin:0"></p></div>
-  <button class="voltar" data-testid="refazer" onclick="refazer()">‹ refazer as respostas</button>
-  <img class="capa" src="img/produto.png" alt="Kit Alfabetização EJA: 2 livros, 480 páginas">
-
-  <div class="caixa">
-    <h3>Livro 1 · Kit do professor (206 páginas)</h3>
-    <ul>
-      <li><b>40 aulas prontas</b> em 8 módulos, cada uma com plano de aula e respostas.</li>
-      <li><b>120 fichas em 3 níveis</b> do mesmo conteúdo, para a turma toda avançar junta. Cada ficha tem um <b>QR Code com áudio</b>.</li>
-      <li><b>Sondagem</b> para descobrir a fase de cada aluno, <b>8 avaliações</b> (uma por módulo) e <b>certificado de avanço</b>.</li>
-    </ul>
+<section class="duvidas" id="duvidas">
+  <div><h2>Perguntas frequentes</h2></div>
+  <div data-testid="faq">
+    <details><summary>Recebo o livro impresso?</summary><p>Não. São arquivos em PDF. O acesso chega por e-mail, logo depois da confirmação do pagamento, e fica para sempre na área de membros. Você baixa e imprime.</p></details>
+    <details><summary>Preciso comprar o Livro 2?</summary><p>Para dar as aulas, não: o Kit do Professor já traz planos, fichas e avaliações. Mas são poucos exercícios por aula. Para o aluno treinar mais e ganhar destreza na escrita, use junto o Livro 2, que segue os mesmos 8 módulos.</p></details>
+    <details><summary>Posso imprimir quantas vezes quiser?</summary><p>Sim, para os seus alunos. A licença é individual: cada professor ou pessoa que ensina usa a sua cópia. Não pode revender nem compartilhar o arquivo.</p></details>
+    <details><summary>O aluno precisa de celular?</summary><p>Só para ouvir o áudio, e com internet. Sem celular, os desenhos e o exemplo mostram o que fazer, e você pode ler a tarefa em voz alta.</p></details>
+    <details><summary>Como funciona o QR Code?</summary><p>O aluno aponta a câmera do celular, toca no link que aparece e aperta o botão grande para ouvir. A voz lê a página e explica cada tarefa. Funciona também na versão em preto e branco.</p></details>
+    <details><summary>Serve para quem não é professor?</summary><p>Serve. Cada aula tem um roteiro simples, e as fichas guiam o aluno com desenhos, exemplo e áudio.</p></details>
+    <details><summary>O material é para criança?</summary><p>Não. Os temas são de adulto: documentos, trabalho, mercado, ônibus, contas e dinheiro.</p></details>
   </div>
-  <div class="caixa">
-    <h3>Livro 2 · Caderno de Atividades Práticas (274 páginas)</h3>
-    <ul>
-      <li><b>Treino de mão</b>: traços, letra de forma com a ordem dos traços e letra de mão (cursiva).</li>
-      <li><b>Da letra à frase</b>: palavras, sílabas, frases e textos curtos.</li>
-      <li><b>Dia a dia</b>: fichas de cadastro, ônibus, mercado, conta de luz, remédio, dinheiro e horas.</li>
-    </ul>
-  </div>
-
-  <div class="caixa" data-testid="qr-audio">
-    <h3>Com o professor ou sem ele: cada ficha fala</h3>
-    <p>O material pode ser seguido em aula, com o professor. Mas também dá autonomia ao aluno: no canto de cada ficha há um <b>QR Code</b>. Ele aponta a câmera do celular e <b>ouve a orientação do que fazer naquela página</b>, numa voz calma, tarefa por tarefa.</p>
-    <p style="margin:0">Assim, quem ainda não lê consegue começar a atividade mesmo sem alguém do lado. <a href="o/#m1a1a" target="_blank" rel="noopener" data-testid="ouvir-exemplo">Ouça o áudio da primeira ficha</a> (precisa de celular com internet).</p>
-  </div>
-
-  <h3 style="margin:18px 0 8px">Veja algumas páginas</h3>
-  <div class="galeria" data-testid="galeria">
-    <figure><img src="img/k-p4.jpg" alt="Página dos símbolos" loading="lazy"><figcaption>Cada desenho é uma ordem: o aluno entende o que fazer sem ler.</figcaption></figure>
-    <figure><img src="img/k-p14.jpg" alt="Ficha Meu nome, com QR Code no canto" loading="lazy"><figcaption>O QR Code no canto lê a ficha em voz alta, e o primeiro item vem feito em verde.</figcaption></figure>
-    <figure><img src="img/c-p31.jpg" alt="Treino da letra A" loading="lazy"><figcaption>Letra com a ordem dos traços e o apoio diminuindo a cada linha.</figcaption></figure>
-    <figure><img src="img/c-p172.jpg" alt="Que ônibus eu pego" loading="lazy"><figcaption>Leitura do mundo: o letreiro do ônibus.</figcaption></figure>
-    <figure><img src="img/k-p117.jpg" alt="Conta de luz" loading="lazy"><figcaption>Ler a conta de luz: vencimento e valor.</figcaption></figure>
-    <figure><img src="img/k-p161.jpg" alt="Dinheiro de brincar" loading="lazy"><figcaption>Matemática da vida: cédulas, moedas e troco.</figcaption></figure>
-    <figure><img src="img/c-p5.jpg" alt="Traços para soltar a mão" loading="lazy"><figcaption>Traços para soltar a mão antes das letras.</figcaption></figure>
-  </div>
-
-  <div class="caixa">
-    <h3>Para quem é</h3>
-    <ul>
-      <li>Professores e alfabetizadores da EJA, da rede pública, particular ou de projetos sociais.</li>
-      <li>Quem ensina um adulto em casa ou no trabalho.</li>
-    </ul>
-    <h3 style="margin-top:12px">Para quem não é</h3>
-    <p style="margin:0">Para quem procura material para crianças pequenas ou uma apostila só de teoria.</p>
-  </div>
-
-  <div class="preco" data-testid="preco">
-    <div class="de">Os 2 livros, em PDF colorido e preto e branco</div>
-    <div class="por">R$ 99</div>
-    <div class="parc">à vista no Pix, PicPay ou Google Pay, ou em até 12x no cartão (com os juros do parcelamento).<br>A Cakto soma R$ 0,99 de taxa de serviço: à vista, o total é R$ 99,99.</div>
-  </div>
-  <a class="cta" id="comprar" data-testid="comprar" href="https://pay.cakto.com.br/c2emoyw_1288384">Quero o kit completo</a>
-  <p class="sub" style="text-align:center;font-size:14px;margin-top:10px">Acesso imediato por e-mail e para sempre na área de membros. Você baixa os PDFs e imprime quantas vezes precisar para os seus alunos.</p>
-
-  <div class="caixa garantia">
-    <div class="selo">7<br>DIAS</div>
-    <div><b>Garantia de 7 dias.</b> É o seu direito de arrependimento (art. 49 do Código de Defesa do Consumidor): até 7 dias depois da compra, peça o reembolso pela Cakto, pelo link do e-mail de confirmação da compra, sem precisar explicar.</div>
-  </div>
-
-  <div class="caixa">
-    <h3>Quem fez</h3>
-    <p style="margin:0">Prof. Rafael Riemma, professor de português e redação há mais de 20 anos, criador da Plataforma Verbo. Este kit reúne o que funciona com adultos: temas da vida real, atividades que se explicam pelo desenho e muito treino de mão. No Instagram: @rriemma.</p>
-  </div>
-
-  <h3 style="margin:18px 0 8px">Perguntas frequentes</h3>
-  <details><summary>Como recebo o material?</summary><p>Por e-mail, logo depois da confirmação do pagamento, com acesso à área de membros para baixar os PDFs.</p></details>
-  <details><summary>Posso imprimir quantas vezes quiser?</summary><p>Sim, para os seus alunos. A licença é individual: cada professor ou pessoa que ensina usa a sua cópia. Não pode revender nem compartilhar o arquivo.</p></details>
-  <details><summary>Serve para quem ensina em casa?</summary><p>Serve. As fichas guiam o aluno com símbolos, exemplos e o áudio do QR Code, e o caderno explica como começar, como segurar o lápis e como usar a escada de apoio.</p></details>
-  <details><summary>Como funciona o QR Code das fichas?</summary><p>O aluno aponta a câmera do celular para o QR Code no canto da ficha, toca no link que aparece e aperta o botão grande para ouvir. A voz lê a ficha e explica cada tarefa. Precisa de celular com internet; não precisa instalar nada. As páginas do Livro 2 (caderno) não têm áudio.</p></details>
-  <details><summary>Tem versão que gasta menos tinta?</summary><p>Tem. Os dois livros vêm também em preto e branco.</p></details>
-  <details><summary>O material é para criança?</summary><p>Não. Os temas são de adulto: documentos, trabalho, mercado, ônibus, contas e dinheiro.</p></details>
-
-  <a class="cta" data-testid="comprar-2" href="https://pay.cakto.com.br/c2emoyw_1288384" style="margin-top:16px">Quero o kit completo</a>
-  <div class="rodape">© 2026 Prof. Rafael Riemma · Pagamento processado pela Cakto. Esta página não guarda os seus dados: as respostas do quiz ficam só no seu navegador.</div>
 </section>
 
+<section class="fecho">
+  <h2>Veja 8 páginas do kit antes de decidir</h2>
+  <div class="acoes"><a class="bt" data-testid="amostra-2" href="https://rafaelriemma.github.io/amostra-gratis-alfabetizacao-eja.pdf" target="_blank" rel="noopener">Baixar a amostra grátis</a><a class="bt linha" data-comprar data-testid="comprar-fim" href="https://pay.cakto.com.br/e2nbv5f_1549862">Quero o kit por R$ 49</a></div>
+</section>
+</main>
+<footer class="rodape">
+  <div><b>© 2026 Prof. Rafael Riemma</b></div>
+  <div><b>Privacidade:</b> esta página não tem formulário e não pede seus dados. Ela usa o pixel da Meta, com cookies, para medir visitas e cliques de compra. O pagamento e os dados da compra ficam com a Cakto.</div>
+  <div><b>Contato:</b> pelo Instagram, <a href="https://www.instagram.com/ler_escrever_oficial/" rel="noopener">@ler_escrever_oficial</a>.</div>
+</footer>
+<div class="fixa"><strong>R$ 49<small>+ R$ 0,99 de taxa</small></strong><a class="bt" data-comprar data-testid="comprar-fixo" href="https://pay.cakto.com.br/e2nbv5f_1549862">Quero o kit</a></div>
+<div class="aviso" id="aviso" role="status" hidden>Prévia: o pagamento ainda não está ligado.</div>
+<dialog id="zoom" data-testid="zoom" aria-label="Página do kit ampliada"><form method="dialog"><button aria-label="Fechar">×</button></form><img id="zoom-img" width="1100" height="1556" alt=""></dialog>
 <script>
-  var respostas = {};
-  var ordem = ["t-inicio", "t-1", "t-2", "t-3", "t-4"];
-  var CHECKOUT = "https://pay.cakto.com.br/c2emoyw_1288384";
-  // só estes parâmetros dos anúncios seguem para o checkout (nada de e-mail, telefone ou outros dados)
+  // Link da oferta de R$ 49 na Cakto. Vazio = prévia, não publicar. Nunca usar o link antigo, que cobra pelos 2 livros.
+  var CHECKOUT = "https://pay.cakto.com.br/e2nbv5f_1549862";
+  // Só estes códigos do anúncio seguem para o checkout (nada de e-mail, telefone ou outros dados).
   var PERMITIDOS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck"];
-
-  function mostrar(id, semHistorico) {
-    document.querySelectorAll(".tela").forEach(function (t) { t.classList.toggle("ativa", t.id === id); });
-    window.scrollTo(0, 0);
-    var titulo = document.querySelector("#" + id + " h1, #" + id + " h2");
-    if (titulo) titulo.focus();
-    if (!semHistorico) history.pushState({ tela: id }, "", window.location.search);
-    marcarEscolhas();
-  }
-  function ir(n) { mostrar(ordem[n]); }
-  function refazer() { respostas = {}; mostrar("t-1"); }
-
-  // o voltar do celular volta uma tela do quiz, em vez de sair da página
-  window.addEventListener("popstate", function (e) {
-    pararCarregamento();
-    var id = (e.state && e.state.tela) || "t-inicio";
-    if (id === "t-carregando") id = "t-4";
-    // não deixa pular perguntas sem resposta pelo histórico
-    var n = ordem.indexOf(id);
-    if (n > 1 && !respostas[CHAVES[n - 2]]) id = primeiraSemResposta();
-    if (id === "t-oferta") {
-      // só mostra a oferta com as 4 respostas, e sempre com o diagnóstico recalculado
-      if (!completo()) id = primeiraSemResposta();
-      else preencherOferta();
-    }
-    mostrar(id, true);
-  });
-
-  var CHAVES = ["quem", "fase", "dor", "ritmo"];
-  function completo() { return CHAVES.every(function (k) { return respostas[k]; }); }
-  function primeiraSemResposta() {
-    for (var i = 0; i < CHAVES.length; i++) if (!respostas[CHAVES[i]]) return "t-" + (i + 1);
-    return "t-4";
-  }
-  var temporizador = null;
-  function pararCarregamento() { if (temporizador) { clearInterval(temporizador); temporizador = null; } }
-
-  function marcarEscolhas() {
-    document.querySelectorAll(".opcao").forEach(function (b) {
-      b.setAttribute("aria-pressed", respostas[b.dataset.p] === b.dataset.v ? "true" : "false");
-    });
-  }
-
-  function parametrosPermitidos() {
-    var entrada = new URLSearchParams(window.location.search), saida = new URLSearchParams();
-    PERMITIDOS.forEach(function (k) { if (entrada.has(k)) saida.set(k, entrada.get(k)); });
-    var q = saida.toString();
-    return q ? "?" + q : "";
-  }
-
-  var TEXTOS = {
-    quem: { turma: "Para a sua turma de EJA, o Livro 1 traz as 40 aulas com plano e respostas, e as fichas em 3 níveis deixam cada aluno trabalhar no seu ritmo.",
-            casa: "Para ensinar em casa, as fichas se explicam pelo desenho e o caderno mostra, passo a passo, como começar cada treino ao lado do aluno.",
-            projeto: "Para o seu projeto, a sequência pronta de 40 aulas organiza o trabalho, mesmo com voluntários diferentes dando aula." },
-    fase: { nome: "Como o aluno ainda não escreve o nome, o ponto de partida é o Módulo 1: traços para soltar a mão e o treino do próprio nome.",
-            letras: "Como ele já escreve o nome, o caminho segue pelas vogais e pelo alfabeto, sempre com palavras do dia a dia.",
-            palavras: "Como ele já lê palavras, o foco vai para as sílabas, as frases e a leitura do mundo: placas, contas e mensagens.",
-            mista: "Com alunos em fases diferentes, a sondagem do Livro 1 mostra a fase de cada um, e as fichas A, B e C atendem todos na mesma aula." },
-    dor: { infantil: "Sobre o material infantil: aqui os temas são de adulto, como documentos, trabalho, mercado, ônibus e contas.",
-           sozinho: "Para o aluno fazer sem alguém do lado: cada ficha tem um QR Code que lê em voz alta o que fazer, cada ação tem um símbolo e o primeiro item já vem feito em verde.",
-           tempo: "Para economizar tempo: cada aula já tem plano de 1 página, roteiro de 50 minutos e as respostas.",
-           mao: "Para dar firmeza à mão: o caderno começa nos traços e sobe, com o apoio diminuindo, até a letra de mão." },
-    ritmo: { diario: "Estudando quase todo dia, uma página do caderno por dia já faz muita diferença.",
-             semanal: "Com 2 ou 3 encontros por semana, uma aula do Livro 1 e duas páginas do caderno por encontro rendem bem.",
-             livre: "Sem horário certo, o caderno ajuda: cada página é curta e pode ser feita em poucos minutos." }
-  };
-
-  function preencherOferta() {
-    document.getElementById("diag-1").textContent = TEXTOS.quem[respostas.quem] || "";
-    document.getElementById("diag-2").textContent = TEXTOS.fase[respostas.fase] || "";
-    document.getElementById("diag-3").textContent = [TEXTOS.dor[respostas.dor], TEXTOS.ritmo[respostas.ritmo]].filter(Boolean).join(" ");
-    var q = parametrosPermitidos();
-    document.querySelectorAll("a.cta").forEach(function (a) { a.href = CHECKOUT + q; });
-    if (!ofertaContada) { ofertaContada = true; fbq("track", "ViewContent", { content_name: "Kit Alfabetização EJA", value: 99, currency: "BRL" }); }
-  }
-  var ofertaContada = false;
-  document.querySelectorAll("a.cta").forEach(function (a) {
-    a.addEventListener("click", function () { fbq("track", "InitiateCheckout", { value: 99, currency: "BRL" }); });
-  });
-
-  function finalizar() {
-    preencherOferta();
-    pararCarregamento();
-    mostrar("t-carregando");
-    var p = 0, barra = document.getElementById("progresso");
-    ["c1", "c2", "c3"].forEach(function (c) { document.getElementById(c).classList.remove("ok"); });
-    temporizador = setInterval(function () {
-      p += 5;
-      barra.style.width = p + "%";
-      if (p >= 30) document.getElementById("c1").classList.add("ok");
-      if (p >= 60) document.getElementById("c2").classList.add("ok");
-      if (p >= 90) document.getElementById("c3").classList.add("ok");
-      if (p >= 100) { pararCarregamento(); history.replaceState({ tela: "t-oferta" }, "", window.location.search); mostrar("t-oferta", true); }
-    }, 90);
-  }
-
-  document.querySelectorAll(".opcao").forEach(function (b) {
-    b.addEventListener("click", function () {
-      respostas[b.dataset.p] = b.dataset.v;
-      var atual = ordem.indexOf(b.closest(".tela").id);
-      if (atual < ordem.length - 1) ir(atual + 1);
-      else if (completo()) finalizar();
-      else mostrar(primeiraSemResposta()); // faltou alguma resposta (ex.: depois de refazer e voltar)
+  var entrada = new URLSearchParams(location.search), saida = new URLSearchParams();
+  PERMITIDOS.forEach(function (k) { if (entrada.has(k)) saida.set(k, entrada.get(k)); });
+  var q = saida.toString(), aviso = document.getElementById("aviso"), relogio;
+  // Só botão de compra conta como início de compra. A amostra grátis nunca entra aqui.
+  document.querySelectorAll("[data-comprar]").forEach(function (a) {
+    if (CHECKOUT) a.href = CHECKOUT + (q ? "?" + q : "");
+    a.addEventListener("click", function (e) {
+      if (!CHECKOUT) { e.preventDefault(); aviso.hidden = false; clearTimeout(relogio); relogio = setTimeout(function () { aviso.hidden = true; }, 3500); return; }
+      fbq("track", "InitiateCheckout", { content_name: "Kit do Professor EJA", value: 49, currency: "BRL" });
     });
   });
-  history.replaceState({ tela: "t-inicio" }, "", window.location.search);
+
+  // Oferta vista: uma vez, quando o preço da seção de compra aparece na tela.
+  var contou = false;
+  function ofertaVista() {
+    if (contou) return;
+    contou = true;
+    fbq("track", "ViewContent", { content_name: "Kit do Professor EJA", value: 49, currency: "BRL" });
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { ofertaVista(); o.disconnect(); } })
+      .observe(document.querySelector("[data-testid=preco]"));
+  } else ofertaVista();
+
+  var som = document.getElementById("som"), ouvir = document.getElementById("ouvir"), texto = document.getElementById("ouvir-texto"), barra = document.getElementById("ouvir-barra");
+  function pintar() { ouvir.classList.toggle("tocando", !som.paused); texto.textContent = som.paused ? "Ouça esta ficha" : "Pausar o áudio"; }
+  ouvir.addEventListener("click", function () {
+    if (!som.paused) return som.pause();
+    som.play().catch(function (e) { if (e.name !== "AbortError") texto.textContent = "O áudio não abriu. Toque de novo."; });
+  });
+  ["play", "pause", "ended"].forEach(function (ev) { som.addEventListener(ev, pintar); });
+  som.addEventListener("timeupdate", function () { barra.style.width = (som.duration ? 100 * som.currentTime / som.duration : 0) + "%"; });
+
+  var zoom = document.getElementById("zoom"), zoomImg = document.getElementById("zoom-img");
+  document.querySelectorAll(".folha").forEach(function (f) {
+    f.addEventListener("click", function () {
+      var img = f.querySelector("img");
+      zoomImg.src = img.getAttribute("src"); zoomImg.alt = img.alt;
+      zoom.showModal(); zoom.scrollTop = 0;
+    });
+  });
+  zoom.addEventListener("click", function (e) { if (e.target === zoom) zoom.close(); });
 </script>
 </body>
 </html>
