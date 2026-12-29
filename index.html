@@ -318,12 +318,13 @@ fbq('track', 'PageView');
   var entrada = new URLSearchParams(location.search), saida = new URLSearchParams();
   PERMITIDOS.forEach(function (k) { if (entrada.has(k)) saida.set(k, entrada.get(k)); });
   var q = saida.toString(), aviso = document.getElementById("aviso"), relogio;
-  // Só botão de compra conta como início de compra. A amostra grátis nunca entra aqui.
+  // O toque em comprar é AddToCart. Quem manda InitiateCheckout é a Cakto, quando a tela de pagamento abre:
+  // se os dois mandassem, uma pessoa contaria duas vezes (29/12/2026). A amostra grátis nunca entra aqui.
   document.querySelectorAll("[data-comprar]").forEach(function (a) {
     if (CHECKOUT) a.href = CHECKOUT + (q ? "?" + q : "");
     a.addEventListener("click", function (e) {
       if (!CHECKOUT) { e.preventDefault(); aviso.hidden = false; clearTimeout(relogio); relogio = setTimeout(function () { aviso.hidden = true; }, 3500); return; }
-      fbq("track", "InitiateCheckout", { content_name: "Kit do Professor EJA", value: 49, currency: "BRL" });
+      fbq("track", "AddToCart", { content_name: "Kit do Professor EJA", value: 49, currency: "BRL" });
     });
   });
 
